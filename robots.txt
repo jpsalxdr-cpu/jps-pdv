@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jpsalxdr-cpu.github.io/jps-pdv/sitemap.xml
+

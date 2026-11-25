@@ -1,0 +1,866 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JPS::PDV — O caixa do seu mercado, sem mensalidade</title>
+  <meta name="description" content="PDV completo para supermercado, mercearia, padaria e conveniência. Funciona sem internet, instala em 2 minutos e tem licença única, sem mensalidade.">
+  <meta name="theme-color" content="#0D3B2E">
+  <meta property="og:title" content="JPS::PDV — O caixa do seu mercado, sem mensalidade">
+  <meta property="og:description" content="Venda, pese, receba no Pix, controle o estoque e feche o caixa. Tudo no seu computador, sem nuvem e sem assinatura.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jpsalxdr-cpu.github.io/jps-pdv/">
+  <link rel="canonical" href="https://jpsalxdr-cpu.github.io/jps-pdv/">
+  <meta property="og:image" content="https://jpsalxdr-cpu.github.io/jps-pdv/post-instagram.png">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="JPS::PDV: funciona sem internet e sem mensalidade">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d3b2e'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='36' font-weight='bold' fill='%23d6f36a' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{
+      --verde:#0d3b2e;
+      --verde-2:#124b3a;
+      --verde-3:#1b6b4f;
+      --lima:#d6f36a;
+      --ambar:#ffc857;
+      --creme:#f4efe3;
+      --papel:#fffdf7;
+      --tinta:#132018;
+      --cinza:#5b6b61;
+      --linha:rgba(19,32,24,.12);
+      --radius:22px;
+      --sombra:0 20px 60px -24px rgba(13,59,46,.35);
+      --fonte:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+      --display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--fonte);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    img{max-width:100%;display:block}
+    a{color:inherit}
+    button{font:inherit}
+    ::selection{background:var(--lima);color:var(--verde)}
+    .wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+    .skip{position:absolute;left:-9999px;top:0;background:var(--lima);color:var(--verde);padding:12px 20px;z-index:999;font-weight:700}
+    .skip:focus{left:12px;top:12px}
+
+    /* ---------- topo ---------- */
+    .nav{position:sticky;top:0;z-index:50;background:rgba(255,253,247,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--linha)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
+    .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:-.03em;font-size:1.18rem;color:var(--verde)}
+    .brand-mark{width:38px;height:38px;border-radius:12px;background:var(--verde);color:var(--lima);display:grid;place-items:center;flex:none}
+    .brand-mark svg{width:21px;height:21px}
+    .brand span.colon{color:var(--verde-3)}
+    .nav-links{display:flex;align-items:center;gap:28px}
+    .nav-links a{text-decoration:none;font-size:.92rem;font-weight:600;color:#3a4a40;padding:6px 0;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}
+    .nav-links a:hover{color:var(--verde);border-color:var(--lima)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:750;font-size:.98rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+    .btn svg{width:18px;height:18px;flex:none}
+    .btn:hover{transform:translateY(-2px)}
+    .btn:focus-visible{outline:3px solid rgba(13,59,46,.35);outline-offset:3px}
+    .btn-dark{background:var(--verde);color:#fff;box-shadow:0 10px 24px -14px rgba(13,59,46,.7)}
+    .btn-dark:hover{background:var(--verde-2)}
+    .btn-lime{background:var(--lima);color:var(--verde);box-shadow:0 12px 30px -14px rgba(214,243,106,.55)}
+    .btn-lime:hover{background:#e2fa8a}
+    .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.26)}
+    .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45)}
+    .btn-sm{padding:11px 19px;font-size:.9rem}
+    .nav .btn-dark{display:inline-flex}
+
+    /* ---------- herói ---------- */
+    .hero{position:relative;overflow:hidden;background:
+      radial-gradient(900px 500px at 82% 5%,rgba(214,243,106,.13),transparent 65%),
+      radial-gradient(700px 500px at 0% 100%,rgba(27,107,79,.55),transparent 60%),
+      var(--verde);
+      color:#fff;padding:64px 0 86px}
+    .hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(180deg,#000,transparent 75%)}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.04fr .96fr;gap:64px;align-items:center}
+    .pill{display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;padding:8px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);font-size:.78rem;font-weight:650;letter-spacing:.01em;color:#e6f0e9}
+    .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--lima);box-shadow:0 0 0 4px rgba(214,243,106,.14);flex:none}
+    .hero h1{margin:0;font-family:var(--display);font-size:clamp(2.55rem,5.2vw,4.5rem);line-height:1.01;letter-spacing:-.045em;font-weight:800;max-width:13ch}
+    .mark{background:var(--lima);color:var(--verde);padding:0 .07em;border-radius:.08em;box-decoration-break:clone;-webkit-box-decoration-break:clone;white-space:nowrap}
+    .hero-sub{margin:24px 0 0;max-width:52ch;color:#c9dbd1;font-size:clamp(1rem,1.4vw,1.13rem);line-height:1.65}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+    .hero-facts{display:flex;flex-wrap:wrap;gap:10px 24px;margin:30px 0 0;padding:0;list-style:none;font-size:.86rem;color:#d9e6de}
+    .hero-facts li{display:flex;align-items:center;gap:8px}
+    .hero-facts svg{width:16px;height:16px;color:var(--lima);flex:none}
+    .hero-media{position:relative;min-width:0}
+    .photo{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.14);aspect-ratio:4/3.25;background:#0a2b21}
+    .photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+    .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,59,46,.02) 45%,rgba(13,59,46,.5));pointer-events:none}
+    .photo-tag{position:absolute;z-index:2;right:16px;top:16px;display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;background:rgba(13,59,46,.82);backdrop-filter:blur(6px);color:#e6f0e9;font-size:.74rem;font-weight:750;letter-spacing:.03em;border:1px solid rgba(255,255,255,.18)}
+    .photo-tag svg{width:14px;height:14px;color:var(--lima)}
+    .float{position:absolute;z-index:3;background:var(--papel);color:var(--tinta);border-radius:17px;padding:14px 17px;box-shadow:0 24px 50px -20px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.4);min-width:170px}
+    .float-label{display:flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#4a5c51}
+    .status-dot{width:8px;height:8px;border-radius:50%;background:#22a35a;box-shadow:0 0 0 3px rgba(34,163,90,.16)}
+    .float strong{display:block;font-family:var(--display);font-size:1.45rem;letter-spacing:-.03em;line-height:1.2;margin-top:3px;color:var(--verde)}
+    .float small{display:block;color:#6a7a70;font-size:.72rem;margin-top:2px}
+    .float-pix{left:-26px;top:26px;transform:rotate(-2deg)}
+    .float-turno{right:-18px;bottom:-24px;transform:rotate(1.5deg)}
+    .float-turno .ok{display:inline-flex;align-items:center;gap:5px;color:#247a4c;font-size:.72rem;font-weight:750;margin-top:4px}
+    .float-turno .ok svg{width:13px;height:13px}
+
+    /* ---------- faixa animada ---------- */
+    .ticker{background:var(--lima);border-block:1px solid rgba(13,59,46,.14);overflow:hidden}
+    .ticker-track{display:flex;width:max-content;animation:marquee 34s linear infinite;will-change:transform}
+    .ticker-group{display:flex;align-items:center;gap:0;padding:13px 0;white-space:nowrap}
+    .ticker-group span{display:inline-flex;align-items:center;font-size:.76rem;font-weight:850;letter-spacing:.11em;text-transform:uppercase;color:var(--verde);padding:0 26px}
+    .ticker-group span::after{content:"";width:5px;height:5px;border-radius:50%;background:rgba(13,59,46,.38);margin-left:26px}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+
+    /* ---------- seções ---------- */
+    section{position:relative}
+    .section{padding:96px 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 16px;font-size:.76rem;font-weight:850;letter-spacing:.14em;text-transform:uppercase;color:var(--verde-3)}
+    .eyebrow::before{content:"";width:26px;height:2px;background:var(--verde-3);border-radius:2px}
+    .section-title{margin:0;font-family:var(--display);font-size:clamp(2rem,3.7vw,3.15rem);line-height:1.06;letter-spacing:-.035em;font-weight:800;max-width:20ch}
+    .lead{margin:18px 0 0;max-width:62ch;color:var(--cinza);font-size:1.05rem;line-height:1.65}
+    .section-head.center{margin-inline:auto;text-align:center}
+    .section-head.center .section-title{margin-inline:auto;max-width:22ch}
+    .section-head.center .lead{margin-inline:auto}
+    .section-head.center .eyebrow::before{display:none}
+
+    /* ---------- dores ---------- */
+    .pain{background:var(--creme)}
+    .pain .section-head{max-width:780px}
+    .pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
+    .pain-card{background:var(--papel);border:1px solid rgba(19,32,24,.07);border-radius:var(--radius);padding:28px 30px;display:flex;flex-direction:column;box-shadow:0 10px 30px -26px rgba(13,59,46,.35)}
+    .pain-tag{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:#9a3d2c;margin-bottom:10px}
+    .pain-tag svg{width:13px;height:13px}
+    .pain-card h3{margin:0 0 6px;font-size:1.14rem;letter-spacing:-.015em;line-height:1.3}
+    .pain-card .problem{margin:0;color:#66756c;font-size:.95rem}
+    .pain-fix{display:flex;align-items:flex-start;gap:10px;margin-top:20px;padding-top:18px;border-top:1px dashed rgba(19,32,24,.16);font-size:.93rem;line-height:1.5;color:var(--verde);font-weight:600}
+    .pain-fix svg{width:18px;height:18px;color:var(--verde-3);flex:none;margin-top:2px}
+
+    /* ---------- recursos ---------- */
+    .features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+    .f-card{background:var(--creme);border:1px solid rgba(19,32,24,.06);border-radius:var(--radius);padding:26px;min-width:0;display:flex;flex-direction:column}
+    .f-card.wide{grid-column:span 2}
+    .f-card.dark{background:var(--verde);color:#fff;border-color:transparent;box-shadow:var(--sombra)}
+    .f-icon{width:44px;height:44px;border-radius:13px;background:var(--verde);color:var(--lima);display:grid;place-items:center;flex:none}
+    .f-icon svg{width:22px;height:22px}
+    .f-card.dark .f-icon{background:var(--lima);color:var(--verde)}
+    .f-card h3{margin:17px 0 7px;font-size:1.12rem;letter-spacing:-.015em;line-height:1.3}
+    .f-card p{margin:0;color:#5c6b62;font-size:.93rem;line-height:1.55}
+    .f-card.dark p{color:#c9dbd1}
+    .f-card .mini-note{margin-top:auto;padding-top:16px;font-size:.78rem;color:#77867d}
+    .f-card.dark .mini-note{color:#a9c2b5}
+
+    .receipt{margin:20px 0 4px;background:#fffdf4;color:#25362c;border-radius:8px;padding:16px 18px 14px;font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:.73rem;line-height:1.55;box-shadow:0 14px 30px -18px rgba(0,0,0,.7);transform:rotate(-1.4deg);max-width:300px;position:relative}
+    .receipt::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:linear-gradient(-45deg,transparent 33.33%,#fffdf4 33.33%,#fffdf4 66.66%,transparent 66.66%) 0 0/8px 8px repeat-x}
+    .rhead{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;letter-spacing:.02em;padding-bottom:8px;border-bottom:1px dashed rgba(37,54,44,.3)}
+    .rhead span{font-size:.58rem;letter-spacing:.08em;color:#6e7d73;font-weight:700}
+    .rline{display:flex;justify-content:space-between;gap:14px;padding-top:5px}
+    .rline span:last-child{white-space:nowrap}
+    .rtotal{display:flex;justify-content:space-between;gap:14px;margin-top:9px;padding-top:9px;border-top:1px dashed rgba(37,54,44,.3);font-size:.95rem;font-weight:800}
+    .rpay{margin-top:9px;padding-top:8px;border-top:1px dashed rgba(37,54,44,.3);font-size:.6rem;letter-spacing:.1em;font-weight:800;color:#247a4c;text-align:center}
+
+    .chart{margin-top:18px;display:flex;align-items:flex-end;gap:7px;height:96px;padding:0 2px 0;border-bottom:1px solid rgba(19,32,24,.14)}
+    .chart i{flex:1;display:block;background:rgba(27,107,79,.24);border-radius:5px 5px 0 0;min-height:14px}
+    .chart i.hi{background:var(--verde-3)}
+    .chart-labels{display:flex;gap:7px;margin-top:6px;padding:0 2px}
+    .chart-labels span{flex:1;text-align:center;font-size:.6rem;font-weight:700;color:#87958c;text-transform:uppercase;letter-spacing:.06em}
+    .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}
+    .f-card .pills{margin-top:auto;padding-top:16px}
+    .pills span{font-size:.68rem;font-weight:750;color:var(--verde);background:rgba(27,107,79,.1);border:1px solid rgba(27,107,79,.14);border-radius:999px;padding:5px 9px}
+    .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+    .chips span{font-size:.7rem;font-weight:750;color:#3a5145;background:rgba(255,255,255,.7);border:1px solid rgba(19,32,24,.1);border-radius:999px;padding:6px 10px}
+    .backup-status{display:flex;align-items:center;gap:12px;margin-top:18px;background:rgba(255,255,255,.72);border:1px solid rgba(19,32,24,.1);border-radius:13px;padding:12px 14px}
+    .backup-status .ok-dot{width:9px;height:9px;border-radius:50%;background:#22a35a;box-shadow:0 0 0 4px rgba(34,163,90,.14);flex:none}
+    .backup-status b{font-size:.8rem;display:block;line-height:1.2}
+    .backup-status small{display:block;font-size:.7rem;color:#6b7a71;margin-top:2px}
+
+    .also{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;padding:18px 22px;border:1px solid var(--linha);border-radius:16px;background:var(--papel);font-size:.84rem;color:#4e5e54}
+    .also span{display:inline-flex;align-items:center;gap:7px}
+    .also svg{width:15px;height:15px;color:var(--verde-3);flex:none}
+
+    /* ---------- passos ---------- */
+    .steps-band{background:radial-gradient(800px 500px at 80% 0%,rgba(214,243,106,.09),transparent 60%),var(--verde);color:#fff;padding:96px 0}
+    .steps-band .eyebrow{color:var(--lima)}
+    .steps-band .eyebrow::before{background:var(--lima)}
+    .steps-band .lead{color:#bed1c6}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+    .step{position:relative;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.045);border-radius:var(--radius);padding:28px}
+    .step-num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--lima);color:var(--verde);font-family:var(--display);font-weight:800;font-size:.95rem;letter-spacing:-.02em}
+    .step h3{margin:18px 0 7px;font-size:1.14rem;letter-spacing:-.015em}
+    .step p{margin:0 0 16px;color:#bed1c6;font-size:.93rem;line-height:1.55}
+    .step-chip{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:750;color:var(--lima);border:1px solid rgba(214,243,106,.28);background:rgba(214,243,106,.07);border-radius:999px;padding:5px 10px}
+    .steps-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:36px}
+    .steps-cta p{margin:0;font-size:.84rem;color:#a9c2b5}
+
+    /* ---------- comparativo ---------- */
+    .compare{background:var(--creme)}
+    .table-card{margin-top:40px;background:var(--papel);border:1px solid rgba(19,32,24,.08);border-radius:24px;overflow:hidden;box-shadow:0 20px 50px -38px rgba(13,59,46,.5);overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:680px;font-size:.93rem}
+    thead th{text-align:left;padding:18px 22px;font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;color:#617067;font-weight:800;border-bottom:1px solid var(--linha);background:#fbf8ef;white-space:nowrap}
+    thead th.us{background:var(--verde);color:#fff;border-bottom-color:var(--verde)}
+    thead th.us span{display:inline-flex;align-items:center;gap:7px}
+    thead th.us svg{width:15px;height:15px;color:var(--lima)}
+    tbody td{padding:16px 22px;border-bottom:1px solid rgba(19,32,24,.07);vertical-align:middle}
+    tbody tr:last-child td{border-bottom:0}
+    tbody td:first-child{font-weight:650;color:#3d4c42}
+    tbody td.us{background:#f1f7e3;color:var(--verde);font-weight:750;border-bottom-color:rgba(27,107,79,.12)}
+    tbody td.us .cell{display:inline-flex;align-items:center;gap:8px}
+    tbody td.other{color:#7a877e}
+    tbody td .cell{display:inline-flex;align-items:center;gap:8px}
+    .yes{width:17px;height:17px;color:var(--verde-3);flex:none}
+    .no{width:15px;height:15px;color:#a1aca4;flex:none}
+    .table-hint{display:none;margin-top:10px;font-size:.76rem;color:#7b887f}
+    .compare-note{margin:18px 0 0;font-size:.78rem;color:#79867d;max-width:80ch}
+
+    /* ---------- público ---------- */
+    .audience-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+    .audience-card{border:1px solid var(--linha);border-radius:var(--radius);padding:26px;background:var(--papel)}
+    .audience-card .f-icon{background:rgba(27,107,79,.1);color:var(--verde-3)}
+    .audience-card h3{margin:16px 0 6px;font-size:1.06rem;letter-spacing:-.015em}
+    .audience-card p{margin:0;color:#5c6b62;font-size:.9rem;line-height:1.55}
+    .fit-note{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+    .fit-box{border-radius:var(--radius);padding:28px 30px;border:1px solid var(--linha);background:var(--papel)}
+    .fit-box.fit-yes{border-color:rgba(27,107,79,.22);background:#f3f8ec}
+    .fit-box.fit-no{background:var(--creme)}
+    .fit-box h3{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:.98rem;letter-spacing:-.01em}
+    .fit-box h3 svg{width:19px;height:19px;flex:none}
+    .fit-box.fit-yes h3 svg{color:var(--verde-3)}
+    .fit-box.fit-no h3 svg{color:#8a968d}
+    .fit-box ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+    .fit-box li{position:relative;padding-left:20px;font-size:.9rem;color:#4e5e54;line-height:1.5}
+    .fit-box li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--verde-3);opacity:.5}
+    .fit-box.fit-no li::before{background:#8a968d}
+
+    /* ---------- oferta ---------- */
+    .offer{background:radial-gradient(800px 600px at 15% 10%,rgba(27,107,79,.55),transparent 62%),var(--verde);color:#fff;padding:96px 0}
+    .offer-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+    .offer .eyebrow{color:var(--lima)}
+    .offer .eyebrow::before{background:var(--lima)}
+    .offer .section-title{max-width:15ch}
+    .offer .lead{color:#bed1c6}
+    .offer-list{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:11px}
+    .offer-list li{display:flex;align-items:flex-start;gap:10px;font-size:.94rem;color:#e2ede7}
+    .offer-list svg{width:18px;height:18px;color:var(--lima);flex:none;margin-top:2px}
+    .price-card{background:var(--papel);color:var(--tinta);border-radius:26px;padding:36px;box-shadow:0 40px 90px -30px rgba(0,0,0,.55);position:relative;overflow:hidden}
+    .price-card::before{content:"";position:absolute;right:-70px;top:-70px;width:190px;height:190px;border-radius:50%;background:rgba(214,243,106,.32)}
+    .price-label{position:relative;display:inline-flex;align-items:center;gap:7px;font-size:.7rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:var(--verde-3);margin-bottom:14px}
+    .price-label svg{width:14px;height:14px}
+    .price-from{position:relative;margin:0;font-size:.82rem;color:#6b7a71}
+    .price{position:relative;display:flex;align-items:flex-start;gap:6px;margin:4px 0 2px;font-family:var(--display);font-weight:850;letter-spacing:-.06em;line-height:1;color:var(--verde)}
+    .price .cur{font-size:1.45rem;margin-top:9px;letter-spacing:-.02em}
+    .price .num{font-size:clamp(3.6rem,7vw,4.8rem)}
+    .price-sub{position:relative;margin:0;font-size:.88rem;color:#5b6b61}
+    .price-sub b{color:var(--verde)}
+    .price-extra{position:relative;margin:14px 0 0;padding-top:14px;border-top:1px dashed rgba(19,32,24,.18);font-size:.78rem;color:#6b7a71}
+    .price-card .btn{width:100%;margin-top:18px}
+    .price-card small{display:block;text-align:center;margin-top:12px;font-size:.72rem;color:#7b887f;line-height:1.45}
+
+    /* ---------- faq ---------- */
+    .faq{background:var(--creme)}
+    .faq-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+    .faq-sticky{position:sticky;top:104px}
+    .faq-list{display:grid;gap:10px}
+    details{background:var(--papel);border:1px solid rgba(19,32,24,.1);border-radius:15px;padding:0}
+    summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 22px;font-weight:700;font-size:.96rem;letter-spacing:-.01em;line-height:1.4}
+    summary::-webkit-details-marker{display:none}
+    summary .plus{position:relative;width:22px;height:22px;border-radius:50%;background:rgba(27,107,79,.1);flex:none;transition:transform .2s ease,background .2s ease}
+    summary .plus::before,summary .plus::after{content:"";position:absolute;left:6px;top:10px;width:10px;height:2px;border-radius:2px;background:var(--verde-3);transition:transform .2s ease}
+    summary .plus::after{transform:rotate(90deg)}
+    details[open] summary .plus{background:var(--lima);transform:rotate(45deg)}
+    details[open] summary .plus::before,details[open] summary .plus::after{background:var(--verde)}
+    .faq-answer{padding:0 22px 20px;color:#58675e;font-size:.91rem;line-height:1.65;max-width:68ch}
+    .faq-answer p{margin:0}
+    .faq-answer strong{color:var(--verde)}
+
+    /* ---------- cta final ---------- */
+    .final{background:var(--lima);padding:84px 0;color:var(--verde);overflow:hidden;position:relative}
+    .final::before{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;border:2px solid rgba(13,59,46,.14)}
+    .final::after{content:"";position:absolute;left:-100px;bottom:-120px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.28)}
+    .final-inner{position:relative;z-index:1;text-align:center;max-width:900px;margin-inline:auto}
+    .final h2{margin:0;font-family:var(--display);font-size:clamp(2rem,4.4vw,3.7rem);line-height:1.03;letter-spacing:-.045em;font-weight:850;max-width:22ch;margin-inline:auto}
+    .final p{margin:20px auto 0;max-width:58ch;font-size:1.02rem;color:#28503f;line-height:1.6}
+    .final .btn{margin-top:28px;padding:17px 32px;font-size:1rem}
+    .final small{display:block;margin-top:16px;font-size:.76rem;color:#3b5b4b}
+
+    /* ---------- rodapé ---------- */
+    footer{background:#082a20;color:#a9c2b5;padding:56px 0 28px}
+    .foot-grid{display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:40px}
+    footer .brand{color:#fff}
+    footer .brand-mark{background:var(--lima);color:var(--verde)}
+    footer .brand span.colon{color:var(--lima)}
+    .foot-about{margin:16px 0 0;max-width:38ch;font-size:.88rem;line-height:1.6;color:#9db5a8}
+    .foot-col h4{margin:4px 0 14px;font-size:.72rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:#d5e5dc}
+    .foot-col a{display:block;text-decoration:none;color:#a9c2b5;font-size:.88rem;padding:5px 0}
+    .foot-col a:hover{color:var(--lima)}
+    .foot-contact{font-size:.86rem;line-height:1.7}
+    .foot-contact b{color:#e6f0e9;font-weight:650}
+    .foot-contact a{color:var(--lima);text-decoration:none;font-weight:750}
+    .foot-contact a b{color:var(--lima)}
+    .foot-contact a:hover{text-decoration:underline}
+    .legal{margin-top:44px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;font-size:.73rem;color:#7f9c8d;line-height:1.55}
+    .legal p{margin:0;max-width:80ch}
+
+    /* ---------- responsivo ---------- */
+    @media (max-width:1020px){
+      .hero-grid{gap:38px}
+      .float-pix{left:-12px;top:16px}
+      .float-turno{right:-8px;bottom:-18px}
+      .nav-links{display:none}
+      .features-grid{grid-template-columns:repeat(2,1fr)}
+      .f-card.wide{grid-column:span 2}
+      .audience-grid{grid-template-columns:repeat(2,1fr)}
+      .faq-grid{grid-template-columns:1fr;gap:32px}
+      .faq-sticky{position:static}
+      .offer-grid{grid-template-columns:1fr;gap:40px}
+      .price-card{max-width:520px}
+    }
+    @media (max-width:840px){
+      .hero-grid{grid-template-columns:1fr;gap:44px}
+      .hero h1{max-width:16ch}
+      .hero-media{max-width:620px}
+      .hero{padding:48px 0 74px}
+      .pain-grid{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr}
+      .fit-note{grid-template-columns:1fr}
+      .foot-grid{grid-template-columns:1fr 1fr}
+      .foot-grid>div:first-child{grid-column:1/-1}
+    }
+    @media (max-width:620px){
+      .wrap{width:calc(100% - 36px)}
+      .section,.steps-band,.offer{padding:68px 0}
+      .nav .btn-dark span{display:none}
+      .nav .btn-dark{padding:10px 14px}
+      .hero h1{font-size:clamp(2.2rem,10vw,3.1rem)}
+      .photo{aspect-ratio:4/3.6}
+      .float{min-width:0;padding:11px 13px}
+      .float strong{font-size:1.15rem}
+      .float small{font-size:.64rem}
+      .float-pix{left:8px;top:10px}
+      .float-turno{right:8px;bottom:10px}
+      .photo-tag{right:10px;top:10px;font-size:.66rem;padding:6px 9px}
+      .pain-card{padding:23px}
+      .features-grid{grid-template-columns:1fr}
+      .f-card.wide{grid-column:span 1}
+      .audience-grid{grid-template-columns:1fr}
+      .table-hint{display:block}
+      .price-card{padding:26px}
+      .final{padding:64px 0}
+      .foot-grid{grid-template-columns:1fr;gap:28px}
+      .legal{flex-direction:column}
+      .hero-facts{font-size:.8rem;gap:8px 16px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+      .ticker-track{animation:none}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ====== ATENÇÃO: revise o preço antes de publicar ======
+       WhatsApp já configurado: (66) 99274-6465, no script no fim do arquivo.
+       Preço: procure "AJUSTE O PREÇO" perto da seção Oferta.
+  ================================================================== -->
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.2l2.3 11.1h11.6l2-8.1H6.2"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5a15.5 15.5 0 0 1 5-2.6M9.5 4.2A15.6 15.6 0 0 1 21.5 8.5M5 12.2a10.4 10.4 0 0 1 3.3-1.6M11 10.9a10.4 10.4 0 0 1 8 1.3M8.5 15.6a5.6 5.6 0 0 1 2.4-.9M12 19h.01"/><path d="M2.5 2.5l19 19"/></symbol>
+    <symbol id="i-pix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 9.2 9.2-9.2 9.2L2.8 12z"/><path d="m8.6 6.2 3.4 3.4 3.4-3.4M8.6 17.8l3.4-3.4 3.4 3.4"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.8h14v18l-2.3-1.7L14.4 21 12 19.2 9.6 21l-2.3-1.9L5 20.8z"/><path d="M8.5 7.5h7M8.5 11.5h7M8.5 15.5h4"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c.5-3.6 2.9-5.5 6.2-5.5s5.7 1.9 6.2 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.8M18 14.9c2.1.4 3.4 2.1 3.7 4.6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 20 6v6.2c0 4.6-3.2 7.7-8 9-4.8-1.3-8-4.4-8-9V6z"/><path d="m8.5 12 2.4 2.4 4.6-5"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9V3.2h11V9"/><path d="M6.5 18H4a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 4 10h16a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 20 18h-2.5"/><path d="M6.5 14h11v6.8h-11z"/><path d="M17.5 13h.01"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2v17.6M5 6.8h14"/><path d="M5 6.8 2 13.5a3.4 3.4 0 0 0 6 0zM19 6.8l-3 6.7a3.4 3.4 0 0 0 6 0z"/><path d="M8 20.8h8"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 4.7 3.5h14.6L21 9.5"/><path d="M3 9.5h18M4.5 9.5v11h15v-11"/><path d="M9.2 20.5v-6h5.6v6"/><path d="M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11l-1 8 9.5-11H13z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.1A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></symbol>
+  </svg>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="JPS PDV, início">
+        <span class="brand-mark"><svg aria-hidden="true"><use href="#i-cart"/></svg></span>
+        <span>JPS<span class="colon">::</span>PDV</span>
+      </a>
+      <nav class="nav-links" aria-label="Menu principal">
+        <a href="#recursos">Recursos</a>
+        <a href="#passos">Como funciona</a>
+        <a href="#para-quem">Para quem é</a>
+        <a href="#oferta">Preço</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+      <a class="btn btn-dark btn-sm" href="#oferta">Quero conhecer</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============ HERÓI ============ -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="pill"><span class="dot"></span> PDV para supermercado, mercearia, padaria e conveniência</p>
+          <h1>Seu mercado vendendo em <span class="mark">2 minutos</span>. Sem mensalidade.</h1>
+          <p class="hero-sub">O JPS::PDV é um ponto de venda completo para Windows. Bipe, pese, receba no Pix, controle o estoque e feche o caixa. Tudo no seu computador, sem nuvem e sem assinatura.</p>
+          <div class="hero-actions">
+            <a class="btn btn-lime" href="#oferta" data-whatsapp>Quero uma demonstração <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="#recursos">Ver o que ele faz</a>
+          </div>
+          <ul class="hero-facts">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg> Instalação em cerca de 2 minutos</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg> Funciona sem internet</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg> Windows 10 ou 11</li>
+          </ul>
+        </div>
+
+        <div class="hero-media">
+          <div class="photo">
+            <img src="frente-caixa.jpg" alt="Caixa de supermercado moderno com computador, leitor de código de barras e maquininha" width="1408" height="768">
+            <span class="photo-tag"><svg aria-hidden="true"><use href="#i-wifi-off"/></svg> 100% local</span>
+          </div>
+          <div class="float float-pix">
+            <span class="float-label"><span class="status-dot"></span> Pix recebido</span>
+            <strong>R$ 87,40</strong>
+            <small>QR Code gerado na tela</small>
+          </div>
+          <div class="float float-turno">
+            <small>Turno fechado</small>
+            <strong>R$ 2.847,50</strong>
+            <span class="ok"><svg aria-hidden="true"><use href="#i-check"/></svg> Conferido e impresso</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAIXA ============ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>Sem mensalidade</span><span>Funciona offline</span><span>Pix na tela</span><span>Estoque e validade</span><span>Backup automático</span><span>Instala em 2 minutos</span>
+        </div>
+        <div class="ticker-group">
+          <span>Sem mensalidade</span><span>Funciona offline</span><span>Pix na tela</span><span>Estoque e validade</span><span>Backup automático</span><span>Instala em 2 minutos</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ DORES ============ -->
+    <section class="section pain" id="por-que">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Por que trocar</p>
+          <h2 class="section-title">O caixa não pode parar. O seu sistema também não.</h2>
+          <p class="lead">Mensalidade todo mês, tela travada quando a internet cai, dados que você não sabe onde ficam. O JPS::PDV nasceu para resolver isso.</p>
+        </div>
+        <div class="pain-grid">
+          <article class="pain-card">
+            <span class="pain-tag"><svg aria-hidden="true"><use href="#i-x"/></svg> O problema</span>
+            <h3>A internet caiu e o caixa parou.</h3>
+            <p class="problem">Cliente esperando, fila crescendo e o sistema tentando conectar.</p>
+            <div class="pain-fix"><svg aria-hidden="true"><use href="#i-check"/></svg> No JPS::PDV a venda continua. O sistema roda 100% no computador da loja.</div>
+          </article>
+          <article class="pain-card">
+            <span class="pain-tag"><svg aria-hidden="true"><use href="#i-x"/></svg> O problema</span>
+            <h3>A mensalidade come parte do lucro.</h3>
+            <p class="problem">Todo mês a mesma fatura, mesmo nas semanas mais fracas.</p>
+            <div class="pain-fix"><svg aria-hidden="true"><use href="#i-check"/></svg> Licença única. Você paga pelo software uma vez e continua vendendo.</div>
+          </article>
+          <article class="pain-card">
+            <span class="pain-tag"><svg aria-hidden="true"><use href="#i-x"/></svg> O problema</span>
+            <h3>Sistema confuso e equipe perdida.</h3>
+            <p class="problem">Tela cheia de botões, treinamento longo e erro no meio do movimento.</p>
+            <div class="pain-fix"><svg aria-hidden="true"><use href="#i-check"/></svg> Tela de venda direta, atalhos de teclado e manual completo em português.</div>
+          </article>
+          <article class="pain-card">
+            <span class="pain-tag"><svg aria-hidden="true"><use href="#i-x"/></svg> O problema</span>
+            <h3>Seus dados ficam com quem?</h3>
+            <p class="problem">Produtos, clientes e histórico de vendas em um servidor que você não controla.</p>
+            <div class="pain-fix"><svg aria-hidden="true"><use href="#i-check"/></svg> Tudo fica no seu computador, com backup automático configurável.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RECURSOS ============ -->
+    <section class="section" id="recursos">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Recursos</p>
+          <h2 class="section-title">Tudo o que o balcão precisa, na mesma tela.</h2>
+          <p class="lead">Do primeiro bipe ao fechamento do turno, sem gambiarra e sem planilha paralela.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="f-card wide dark">
+            <span class="f-icon"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
+            <h3>Venda em segundos</h3>
+            <p>Bipe o código de barras, digite a quantidade ou pese o item. Desconto, acréscimo, cliente e pagamento na mesma tela.</p>
+            <div class="receipt" aria-hidden="true">
+              <div class="rhead">JPS::PDV <span>CUPOM NÃO FISCAL</span></div>
+              <div class="rline"><span>Arroz 5 kg</span><span>1 × 27,90</span></div>
+              <div class="rline"><span>Leite 1 L</span><span>3 × 4,49</span></div>
+              <div class="rline"><span>Banana</span><span>0,850 kg × 6,99</span></div>
+              <div class="rtotal"><span>TOTAL</span><span>R$ 47,31</span></div>
+              <div class="rpay">PIX · QR CODE NA TELA</div>
+            </div>
+            <span class="mini-note">Atalhos para tudo: F2 para item, F3 para finalizar, Ctrl+F10 para reimprimir.</span>
+          </article>
+
+          <article class="f-card">
+            <span class="f-icon"><svg aria-hidden="true"><use href="#i-pix"/></svg></span>
+            <h3>Pix na tela</h3>
+            <p>QR Code e código copia e cola gerados na hora, com o valor da venda. Dinheiro, cartão, vale e crediário também.</p>
+            <div class="pills"><span>QR Code com valor</span><span>Copia e cola</span><span>Dinheiro e cartão</span></div>
+          </article>
+
+          <article class="f-card">
+            <span class="f-icon"><svg aria-hidden="true"><use href="#i-receipt"/></svg></span>
+            <h3>Fechamento sem dor</h3>
+            <p>Abertura de turno, sangria, suprimento, conferência de dinheiro e resumo impresso. O caixa fecha redondo.</p>
+            <div class="pills"><span>Sangria</span><span>Suprimento</span><span>Resumo impresso</span></div>
+          </article>
+
+          <article class="f-card">
+            <span class="f-icon"><svg aria-hidden="true"><use href="#i-box"/></svg></span>
+            <h3>Estoque e validade</h3>
+            <p>Entradas, saídas, perdas, devoluções, inventário e alertas de validade. Saiba o que está acabando antes de acabar.</p>
+            <div class="pills"><span>Inventário</span><span>Perdas</span><span>Validade</span></div>
+          </article>
+
+          <article class="f-card">
+            <span class="f-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+            <h3>Cliente que volta</h3>
+            <p>Cadastro, limite de crediário e programa de fidelidade com pontos por real gasto. O fiado deixa de ser caderno.</p>
+            <div class="pills"><span>Crediário</span><span>Fidelidade</span><span>Limite</span></div>
+          </article>
+
+          <article class="f-card wide">
+            <span class="f-icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
+            <h3>Relatórios que decidem</h3>
+            <p>Faturamento, ticket médio, curva ABC, desempenho por operador, formas de pagamento e alertas de estoque. Exporte e decida com número, não com achismo.</p>
+            <div class="chart" aria-hidden="true">
+              <i style="height:38%"></i><i style="height:52%"></i><i style="height:46%"></i><i style="height:68%"></i><i class="hi" style="height:84%"></i><i style="height:63%"></i>
+            </div>
+            <div class="chart-labels" aria-hidden="true"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+            <div class="pills"><span>Faturamento</span><span>Ticket médio</span><span>Curva ABC</span><span>Por operador</span></div>
+          </article>
+
+          <article class="f-card wide">
+            <span class="f-icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <h3>Backup automático</h3>
+            <p>Configure uma vez e durma tranquilo. Se o computador der problema, você restaura o movimento pela própria tela.</p>
+            <div class="backup-status">
+              <span class="ok-dot"></span>
+              <div><b>Backup diário · 23:00</b><small>Concluído · retenção configurável</small></div>
+            </div>
+          </article>
+
+          <article class="f-card wide">
+            <span class="f-icon"><svg aria-hidden="true"><use href="#i-printer"/></svg></span>
+            <h3>Fala com o seu hardware</h3>
+            <p>Leitor de código de barras, impressora térmica, gaveta de dinheiro e balança de checkout. Sem trocar o que você já tem.</p>
+            <div class="chips"><span>Leitor USB</span><span>Impressora 58/80 mm</span><span>Gaveta ESC/POS</span><span>Balança serial</span></div>
+          </article>
+        </div>
+
+        <div class="also">
+          <span><svg aria-hidden="true"><use href="#i-check"/></svg> Importação de produtos por CSV</span>
+          <span><svg aria-hidden="true"><use href="#i-check"/></svg> Perfis de operador e supervisor</span>
+          <span><svg aria-hidden="true"><use href="#i-check"/></svg> Modo de treinamento com cupom simulado</span>
+          <span><svg aria-hidden="true"><use href="#i-check"/></svg> Instalação sem senha de administrador</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PASSOS ============ -->
+    <section class="steps-band" id="passos">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Implantação</p>
+          <h2 class="section-title">Do ZIP ao primeiro cupom em 3 passos.</h2>
+          <p class="lead">Sem técnico, sem instalação de banco de dados, sem senha de administrador. O pacote já vem com tudo o que precisa.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-num">01</span>
+            <h3>Extraia e instale</h3>
+            <p>Baixe o ZIP, extraia e dê duplo clique em Instalar.cmd. O atalho aparece na área de trabalho e no menu Iniciar.</p>
+            <span class="step-chip">cerca de 2 minutos</span>
+          </article>
+          <article class="step">
+            <span class="step-num">02</span>
+            <h3>Escolha como começar</h3>
+            <p>Abra com dados de demonstração para treinar ou comece com a loja vazia. Você decide o que fica no sistema.</p>
+            <span class="step-chip">dados de exemplo opcionais</span>
+          </article>
+          <article class="step">
+            <span class="step-num">03</span>
+            <h3>Cadastre e venda</h3>
+            <p>Cadastre produtos um a um ou importe uma planilha CSV. Abra o turno, bipe o primeiro item e comece a vender.</p>
+            <span class="step-chip">importação por CSV</span>
+          </article>
+        </div>
+        <div class="steps-cta">
+          <a class="btn btn-lime" href="#oferta" data-whatsapp>Quero instalar o meu <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p>Windows 10/11 · runtime incluído · sem privilégios de administrador</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARATIVO ============ -->
+    <section class="section compare" id="comparativo">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Comparativo</p>
+          <h2 class="section-title">Assinatura todo mês ou licença uma vez?</h2>
+          <p class="lead">A conta é simples: um PDV por assinatura custa todo mês, para sempre. O JPS::PDV é seu.</p>
+        </div>
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">O que importa</th>
+                <th scope="col" class="us"><span><svg aria-hidden="true"><use href="#i-cart"/></svg> JPS::PDV</span></th>
+                <th scope="col">PDV por assinatura</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mensalidade</td>
+                <td class="us"><span class="cell"><svg class="yes" aria-hidden="true"><use href="#i-check"/></svg> Nunca</span></td>
+                <td class="other">Todo mês</td>
+              </tr>
+              <tr>
+                <td>Sem internet</td>
+                <td class="us"><span class="cell"><svg class="yes" aria-hidden="true"><use href="#i-check"/></svg> Vende normalmente</span></td>
+                <td class="other"><span class="cell"><svg class="no" aria-hidden="true"><use href="#i-x"/></svg> Depende da conexão</span></td>
+              </tr>
+              <tr>
+                <td>Seus dados</td>
+                <td class="us"><span class="cell"><svg class="yes" aria-hidden="true"><use href="#i-check"/></svg> No seu computador</span></td>
+                <td class="other">Em servidor de terceiros</td>
+              </tr>
+              <tr>
+                <td>Instalação</td>
+                <td class="us"><span class="cell"><svg class="yes" aria-hidden="true"><use href="#i-check"/></svg> Cerca de 2 minutos</span></td>
+                <td class="other">Agendada com o fornecedor</td>
+              </tr>
+              <tr>
+                <td>Custo no 1º ano</td>
+                <td class="us"><span class="cell"><svg class="yes" aria-hidden="true"><use href="#i-check"/></svg> Uma licença</span></td>
+                <td class="other">12 mensalidades</td>
+              </tr>
+              <tr>
+                <td>Se parar de pagar</td>
+                <td class="us"><span class="cell"><svg class="yes" aria-hidden="true"><use href="#i-check"/></svg> Continua funcionando</span></td>
+                <td class="other">Depende do contrato</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-hint">Arraste a tabela para os lados para ver tudo.</p>
+        <p class="compare-note">Comparação com o modelo típico de PDV online por assinatura. Recursos, contratos e condições variam de fornecedor para fornecedor. O JPS::PDV não emite NFC-e, NF-e ou SAT.</p>
+      </div>
+    </section>
+
+    <!-- ============ PÚBLICO ============ -->
+    <section class="section" id="para-quem">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Para quem é</p>
+          <h2 class="section-title">Feito para quem vende no balcão.</h2>
+          <p class="lead">Se a loja tem um caixa, um leitor e movimento todos os dias, o JPS::PDV dá conta.</p>
+        </div>
+        <div class="audience-grid">
+          <article class="audience-card">
+            <span class="f-icon"><svg aria-hidden="true"><use href="#i-store"/></svg></span>
+            <h3>Supermercado de bairro</h3>
+            <p>Venda rápida, estoque, validade e fechamento por turno.</p>
+          </article>
+          <article class="audience-card">
+            <span class="f-icon"><svg aria-hidden="true"><use href="#i-box"/></svg></span>
+            <h3>Mercearia e empório</h3>
+            <p>Crediário, fidelidade e controle de produtos fracionados.</p>
+          </article>
+          <article class="audience-card">
+            <span class="f-icon"><svg aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <h3>Padaria e conveniência</h3>
+            <p>Peso, PLU de balança, promoções e caixa em poucos cliques.</p>
+          </article>
+          <article class="audience-card">
+            <span class="f-icon"><svg aria-hidden="true"><use href="#i-scale"/></svg></span>
+            <h3>Hortifrúti e açougue</h3>
+            <p>Venda por quilo, etiquetas de balança e controle de perdas.</p>
+          </article>
+        </div>
+        <div class="fit-note">
+          <div class="fit-box fit-yes">
+            <h3><svg aria-hidden="true"><use href="#i-check"/></svg> É para você se...</h3>
+            <ul>
+              <li>Quer parar de pagar mensalidade pelo próprio caixa.</li>
+              <li>Precisa vender mesmo quando a internet cai.</li>
+              <li>Quer estoque, validade e fiado sem um sistema complicado.</li>
+            </ul>
+          </div>
+          <div class="fit-box fit-no">
+            <h3><svg aria-hidden="true"><use href="#i-x"/></svg> Não é para você se...</h3>
+            <ul>
+              <li>Precisa emitir NFC-e, NF-e ou SAT pelo próprio PDV.</li>
+              <li>Precisa de vários caixas com dados em tempo real.</li>
+              <li>Quer um sistema 100% na nuvem, acessível de qualquer lugar.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OFERTA ============ -->
+    <section class="offer" id="oferta">
+      <div class="wrap offer-grid">
+        <div>
+          <p class="eyebrow">Licença única</p>
+          <h2 class="section-title">Pague uma vez. Use por anos.</h2>
+          <p class="lead">Uma licença para o seu caixa, com o software completo e o manual em PDF. Sem contrato de fidelidade e sem cobrança recorrente.</p>
+          <ul class="offer-list">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg> Software completo para 1 caixa</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg> Instalador para Windows 10/11, 64 bits</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg> Manual do usuário completo em PDF, com 20 capítulos</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg> Backup automático e restauração pela tela</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg> Cupom não fiscal em impressora térmica</li>
+          </ul>
+        </div>
+
+        <div class="price-card">
+          <span class="price-label"><svg aria-hidden="true"><use href="#i-bolt"/></svg> Licença JPS::PDV</span>
+          <p class="price-from">a partir de</p>
+          <!-- AJUSTE O PREÇO AQUI: troque 497 e 99 pelos seus valores. -->
+          <div class="price"><span class="cur">R$</span><span class="num">497</span></div>
+          <p class="price-sub">pagamento único · <b>1 caixa</b></p>
+          <p class="price-extra">Caixa adicional: R$ 99 por máquina. Implantação assistida sob consulta.</p>
+          <a class="btn btn-dark" href="#faq" data-whatsapp>Falar sobre a licença <svg aria-hidden="true"><use href="#i-chat"/></svg></a>
+          <small>Demonstração antes da compra. Cupom não fiscal: não emite NFC-e, NF-e ou SAT.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" id="faq">
+      <div class="wrap faq-grid">
+        <div class="faq-sticky">
+          <p class="eyebrow">Dúvidas</p>
+          <h2 class="section-title">Perguntas que todo lojista faz.</h2>
+          <p class="lead">Se ficar alguma dúvida, chame no WhatsApp. A gente responde antes de você decidir.</p>
+          <a class="btn btn-dark" href="#oferta" data-whatsapp style="margin-top:24px">Tirar uma dúvida <svg aria-hidden="true"><use href="#i-chat"/></svg></a>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>O JPS::PDV funciona sem internet? <span class="plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Sim. Vendas, caixa, estoque e relatórios rodam no computador da loja. A internet só é necessária para o cliente pagar via Pix pelo aplicativo do banco; a confirmação do recebimento é feita pelo operador.</p></div>
+          </details>
+          <details>
+            <summary>É assinatura ou licença única? <span class="plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Licença única por caixa, sem mensalidade. Você paga uma vez pelo uso do software na máquina indicada na compra.</p></div>
+          </details>
+          <details>
+            <summary>Ele emite nota fiscal? <span class="plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p><strong>Não.</strong> O cupom é não fiscal. O JPS::PDV não emite NFC-e, NF-e ou SAT. Se a sua loja precisa de documento fiscal, mantenha o emissor fiscal ou converse com o seu contador antes de contratar.</p></div>
+          </details>
+          <details>
+            <summary>Consigo usar em mais de um caixa? <span class="plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Cada computador tem a sua própria base de dados local. Para uma segunda frente de caixa, é necessária outra licença. Os dados não são sincronizados em tempo real entre máquinas.</p></div>
+          </details>
+          <details>
+            <summary>Preciso instalar o .NET ou ter senha de administrador? <span class="plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Não. O pacote já traz o runtime e instala na pasta do usuário, sem privilégios de administrador. Também não é preciso configurar banco de dados.</p></div>
+          </details>
+          <details>
+            <summary>Quais periféricos são compatíveis? <span class="plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Leitor USB tipo teclado, impressora térmica não fiscal de 58 ou 80 mm, gaveta de dinheiro com acionamento ESC/POS e balança de checkout com saída serial. Também há modo simulado para treinar sem impressora.</p></div>
+          </details>
+          <details>
+            <summary>E se o computador quebrar? <span class="plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>O sistema faz backup automático configurável e permite restaurar pela própria tela. Mantenha uma cópia do backup fora do computador do caixa para proteger contra defeito no disco.</p></div>
+          </details>
+          <details>
+            <summary>Consigo importar os meus produtos? <span class="plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Sim, por planilha CSV. Também é possível cadastrar manualmente e organizar os itens por departamentos.</p></div>
+          </details>
+          <details>
+            <summary>Tem versão para celular ou nuvem? <span class="plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer"><p>Não. O JPS::PDV é um sistema desktop para Windows, feito para rodar no computador do caixa. É justamente essa escolha que mantém o sistema offline e sem mensalidade.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="final">
+      <div class="wrap final-inner">
+        <h2>Amanhã o caixa abre de novo. A diferença é quanto você paga por isso.</h2>
+        <p>Licença única, instalação em 2 minutos e um manual que explica do primeiro cupom ao backup. Veja funcionando antes de decidir.</p>
+        <a class="btn btn-dark" href="#" data-whatsapp>Quero uma demonstração <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <small>Sem mensalidade · Windows 10/11 · Cupom não fiscal</small>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <div>
+        <a class="brand" href="#top" aria-label="JPS PDV, início">
+          <span class="brand-mark"><svg aria-hidden="true"><use href="#i-cart"/></svg></span>
+          <span>JPS<span class="colon">::</span>PDV</span>
+        </a>
+        <p class="foot-about">PDV para o varejo de bairro. Feito para rodar no seu computador, com os seus dados e sem mensalidade.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navegue</h4>
+        <a href="#recursos">Recursos</a>
+        <a href="#comparativo">Comparativo</a>
+        <a href="#para-quem">Para quem é</a>
+        <a href="#oferta">Preço</a>
+        <a href="#faq">Dúvidas</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contato</h4>
+        <p class="foot-contact">WhatsApp<br><a data-whatsapp href="https://wa.me/5566992746465"><b data-whatsapp-display>(66) 99274-6465</b></a><br>JPS Serviços</p>
+      </div>
+    </div>
+    <div class="wrap legal">
+      <p>JPS::PDV v1.0 · Software para Windows 10/11 (64 bits) · Cupom não fiscal: não emite NFC-e, NF-e ou SAT. Licença de uso conforme os Termos de Uso.</p>
+      <p>© 2026 JPS Serviços. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* ====== CONFIGURE AQUI ======
+         1) Coloque o WhatsApp no formato 55 + DDD + número (só dígitos).
+         2) Ajuste o número que aparece no rodapé.
+         Exemplo: "5511998765432" e "(11) 99876-5432".
+      ============================== */
+      var WHATSAPP_NUMBER = "5566992746465";
+      var WHATSAPP_DISPLAY = "(66) 99274-6465";
+      var WHATSAPP_MSG = "Olá! Vi a página do JPS::PDV e quero saber mais sobre a licença.";
+
+      var link = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WHATSAPP_MSG);
+      document.querySelectorAll("[data-whatsapp]").forEach(function (el) {
+        el.setAttribute("href", link);
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener noreferrer");
+      });
+      document.querySelectorAll("[data-whatsapp-display]").forEach(function (el) {
+        el.textContent = WHATSAPP_DISPLAY;
+      });
+
+    })();
+  </script>
+</body>
+</html>
+
