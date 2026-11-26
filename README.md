@@ -1,6 +1,7 @@
 ﻿# JPS::PDV - pagina de vendas
 
-Site publicado: https://jpsalxdr-cpu.github.io/jps-pdv/
+Link curto: https://tinyurl.com/jpspdv
+URL direta: https://jpsalxdr-cpu.github.io/jps-pdv/
 
 Pagina estatica de divulgacao do JPS::PDV.
 
